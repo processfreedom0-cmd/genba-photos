@@ -265,7 +265,7 @@ input[type="range"]{flex:1;accent-color:var(--accent);}
     </div>
     <div class="brand-fallback" id="brandFallback"><span class="hy">HYMY</span>×<span>ORSA</span></div>
     <div>
-      <div class="app-title">写真集作成ツール <span style="font-size:10px;color:var(--text2);font-weight:400;">v9.12</span></div>
+      <div class="app-title">写真集作成ツール <span style="font-size:10px;color:var(--text2);font-weight:400;">v9.14</span></div>
     </div>
   </div>
   <div class="tab-bar">
@@ -277,6 +277,22 @@ input[type="range"]{flex:1;accent-color:var(--accent);}
 <!-- ===================== 現場（杭打ち）パネル ===================== -->
 <div id="panel-genba" class="panel active">
 <main>
+  <div class="section" id="g-listSection" style="display:none;">
+    <div class="section-title">写真 <span class="count-badge" id="photoCount">0</span></div>
+    <div class="photo-list" id="photoList"><div class="empty-state">写真を追加してください</div></div>
+  </div>
+  <!-- 写真の追加欄は一覧の下に置く（追加のたびに上へスクロールしなくて済むように） -->
+  <div class="section">
+    <div class="section-title">写真を追加</div>
+    <div class="upload-area" id="uploadArea">
+      <div class="icon">🖼️</div>
+      <p><strong>タップして写真を選択</strong></p>
+      <p>近景→遠景の順に追加してください</p>
+      <p class="drop-hint" style="font-size:12px;margin-top:4px;opacity:.75;">写真をここにドラッグ＆ドロップでも追加できます</p>
+    </div>
+    <input type="file" id="fileInput" accept="image/*" multiple class="file-input-hidden">
+  </div>
+  <!-- 現場情報（保存・読込）は一番下 -->
   <div class="section">
     <div class="section-title">現場情報</div>
     <input type="text" id="fieldName" placeholder="現場名（例：テスト）">
@@ -285,17 +301,6 @@ input[type="range"]{flex:1;accent-color:var(--accent);}
       <button onclick="gSaveProject()" style="flex:1;padding:8px;border-radius:7px;border:1.5px solid var(--orange);background:rgba(226,102,28,.08);color:var(--orange);font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;">💾 ファイルに保存</button>
       <label style="flex:1;padding:8px;border-radius:7px;border:1.5px solid var(--navy);background:rgba(27,58,92,.07);color:var(--navy);font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;text-align:center;display:block;">📂 ファイルから読込<input type="file" accept=".json" class="file-input-hidden" onchange="gLoadProject(this)"></label>
     </div>
-  </div>
-  <div class="section">
-    <div class="section-title">写真 <span class="count-badge" id="photoCount">0</span></div>
-    <div class="upload-area" id="uploadArea">
-      <div class="icon">🖼️</div>
-      <p><strong>タップして写真を選択</strong></p>
-      <p>近景→遠景の順に追加してください</p>
-      <p class="drop-hint" style="font-size:12px;margin-top:4px;opacity:.75;">写真をここにドラッグ＆ドロップでも追加できます</p>
-    </div>
-    <input type="file" id="fileInput" accept="image/*" multiple class="file-input-hidden">
-    <div class="photo-list" id="photoList"><div class="empty-state">写真を追加してください</div></div>
   </div>
 </main>
 <div class="fab-area">
@@ -310,6 +315,22 @@ input[type="range"]{flex:1;accent-color:var(--accent);}
 <!-- ===================== 測量パネル ===================== -->
 <div id="panel-sokuryou" class="panel">
 <main>
+  <div class="section" id="s-listSection" style="display:none;">
+    <div class="section-title blue">写真 <span class="count-badge blue" id="s-photoCount">0</span></div>
+    <div class="photo-list" id="s-photoList"><div class="empty-state">写真を追加してください</div></div>
+  </div>
+  <!-- 写真の追加欄は一覧の下に置く（追加のたびに上へスクロールしなくて済むように） -->
+  <div class="section">
+    <div class="section-title blue">写真を追加</div>
+    <div class="upload-area blue" id="s-uploadArea">
+      <div class="icon">🗾</div>
+      <p><strong>タップして写真を選択</strong></p>
+      <p>写真を追加→各写真に備考を入力してください</p>
+      <p class="drop-hint" style="font-size:12px;margin-top:4px;opacity:.75;">写真をここにドラッグ＆ドロップでも追加できます</p>
+    </div>
+    <input type="file" id="s-fileInput" accept="image/*" multiple class="file-input-hidden">
+  </div>
+  <!-- 現場情報（保存・読込）は一番下 -->
   <div class="section">
     <div class="section-title blue">現場情報</div>
     <input type="text" id="s-bukken" placeholder="例：大阪市淀川区加島一丁目351-4（加島158①LS）" >
@@ -318,17 +339,6 @@ input[type="range"]{flex:1;accent-color:var(--accent);}
       <button onclick="sSaveProject()" style="flex:1;padding:8px;border-radius:7px;border:1.5px solid var(--orange);background:rgba(226,102,28,.08);color:var(--orange);font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;">💾 ファイルに保存</button>
       <label style="flex:1;padding:8px;border-radius:7px;border:1.5px solid var(--navy);background:rgba(27,58,92,.07);color:var(--navy);font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;text-align:center;display:block;">📂 ファイルから読込<input type="file" accept=".json" class="file-input-hidden" onchange="sLoadProject(this)"></label>
     </div>
-  </div>
-  <div class="section">
-    <div class="section-title blue">写真 <span class="count-badge blue" id="s-photoCount">0</span></div>
-    <div class="upload-area blue" id="s-uploadArea">
-      <div class="icon">🗾</div>
-      <p><strong>タップして写真を選択</strong></p>
-      <p>写真を追加→各写真に備考を入力してください</p>
-      <p class="drop-hint" style="font-size:12px;margin-top:4px;opacity:.75;">写真をここにドラッグ＆ドロップでも追加できます</p>
-    </div>
-    <input type="file" id="s-fileInput" accept="image/*" multiple class="file-input-hidden">
-    <div class="photo-list" id="s-photoList"><div class="empty-state">写真を追加してください</div></div>
   </div>
 </main>
 <div class="fab-area">
@@ -1060,6 +1070,7 @@ function renderAll(){
   saveField();
   const list=document.getElementById('photoList');
   document.getElementById('photoCount').textContent=photos.length;
+  {const ls=document.getElementById('g-listSection'); if(ls) ls.style.display=photos.length?'':'none';}
   if(!photos.length){list.innerHTML='<div class="empty-state">写真を追加してください</div>';return;}
   list.innerHTML='';
 
@@ -1442,6 +1453,7 @@ function sHandleFiles(files){
 function sRenderAll(){
   const list=document.getElementById('s-photoList');
   document.getElementById('s-photoCount').textContent=sPhotos.length;
+  {const ls=document.getElementById('s-listSection'); if(ls) ls.style.display=sPhotos.length?'':'none';}
   if(!sPhotos.length){list.innerHTML='<div class="empty-state">写真を追加してください</div>';return;}
   list.innerHTML='';
 
